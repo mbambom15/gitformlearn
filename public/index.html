@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to my signup page here!!</h1>
+    <form action="" method="post" id="signupform">
+        <table>
+            <tr>
+                <td>Name: </td>
+                <td><input type="text" id="name" name="name" ></td>
+            </tr>
+            <tr>
+                <td>Surname: </td>
+                <td><input type="text" id="surname" name="surname" ></td>
+            </tr>
+            <tr>
+                <td>Username: </td>
+                <td><input type="text" id="username" name="name" required></td>
+            </tr>
+            <tr>
+                <td><input type="submit" value="submit" id="submit-btn"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
+<script>
+    const submitBtn = document.getElementById('submit-btn')
+
+    const form = document.getElementById('signupform')
+    //listen to button click
+    submitBtn.addEventListener("click", async function(event){
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const surname = document.getElementById("surname").value;
+        const username = document.getElementById("username").value;
+        
+        //declare object
+        const memberObj = {name: name,
+                           surname: surname,
+                           username: username
+        };
+
+        try{
+            const response = await fetch('/signup',{
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(memberObj)
+            });
+            if (!response.ok){
+                throw new Error(`HTTP Error! status: ${response.status}`)
+            }
+            const data = await response.json();
+            alert('Member Created')
+        }
+        catch(error){
+            console.error('Error:', error);
+            alert('Failed operations')
+        }
+    })
+</script>
